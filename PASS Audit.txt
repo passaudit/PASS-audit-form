@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PASS Audit – Complete Online Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;padding:0;background:#f5f5f5}
+.container{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.header{background:#d32f2f;color:#fff;padding:20px;text-align:center}
+.section{padding:20px;border-bottom:1px solid #e0e0e0}
+h2{margin:0 0 15px;font-size:1.3em;color:#d32f2f}
+.row{display:flex;flex-wrap:wrap;align-items:flex-start;margin-bottom:12px}
+.qtext{flex:1 1 300px;padding:6px 8px;font-weight:500}
+.ans{flex:0 0 160px}
+select,input{padding:6px;width:100%;border:1px solid #bbb;border-radius:4px;font-size:14px;transition:border-color .3s}
+.score{font-weight:bold;color:#d32f2f;margin-left:6px;min-width:40px;display:inline-block;text-align:center}
+.total-bar{position:sticky;bottom:0;background:#d32f2f;color:#fff;font-size:1.4em;padding:12px;text-align:center}
+.critical{background:#ffebee;border-left:4px solid #f44336}
+.btn{background:#d32f2f;color:#fff;border:none;padding:10px 20px;border-radius:4px;font-size:16px;margin:8px 4px;cursor:pointer}
+.btn:hover{background:#b71c1c}
+.email-box{background:#fafafa;padding:20px}
+.email-box input{width:100%;margin:6px 0;padding:8px}
+@media(max-width:600px){.row{flex-direction:column}.ans{width:100%}}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>PASS Audit – Panda Standards</h1>
+<p>Complete online checklist – all questions included</p>
+</div>
+
+<form id="auditForm">
+<!-- ===== AUDIT INFO ===== -->
+<div class="section">
+<h2>Audit Info</h2>
+<div class="row"><div class="qtext">Location / Store #</div><div class="ans"><input name="location" required></div></div>
+<div class="row"><div class="qtext">Manager / PIC on premise</div><div class="ans"><input name="manager" required></div></div>
+<div class="row"><div class="qtext">Auditor name</div><div class="ans"><input name="auditor" required></div></div>
+<div class="row"><div class="qtext">Audit date</div><div class="ans"><input type="date" name="auditDate" required></div></div>
+</div>
+
+<!-- ===== EXTERIOR ===== -->
+<div class="section"><h2>Exterior Cleanliness</h2>
+<div class="row"><div class="qtext">Gum observed on exterior pathways / entrance / drive-thru?</div>
+<div class="ans"><select name="e_gum_obs" data-pts="Yes:0,No:3" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Gum fresh/new (not blackened)?</div>
+<div class="ans"><select name="e_gum_fresh" data-pts="Yes:0,No:-1" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Store has patio seating?</div>
+<div class="ans"><select name="e_patio" onchange="patio(this)"><option value=""></option><option>Yes</option><option>No</option></select></div></div>
+<div class="patioRow hidden">
+<div class="row"><div class="qtext">Patio floor mostly clean / associates actively checking?</div>
+<div class="ans"><select name="e_patio_clean" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Patio trash can not overflowing / checked before-after rush?</div>
+<div class="ans"><select name="e_patio_trash" data-pts="Yes:3,No:0,NA:3" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option><option>NA</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Tables requiring cleaning (0 / 1-2 / 3+)?</div>
+<div class="ans"><select name="e_patio_tbl" data-pts="0:3,1-2:1,3+:0" onchange="up(this)"><option value=""></option><option>0</option><option>1-2</option><option>3+</option></select><span class="score">0</span></div></div>
+</div>
+</div>
+
+<!-- ===== INTERIOR DINING ===== -->
+<div class="section"><h2>Interior – Dining Room</h2>
+<div class="row"><div class="qtext">Guest tables visibly clean (top-edge-leg-underside) no buildup?</div>
+<div class="ans"><select name="i_tbl_clean" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Undersides of tables free of gum buildup?</div>
+<div class="ans"><select name="i_tbl_gum" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Chairs / booths requiring cleaning (0-2 / 3-4 / 5+)?</div>
+<div class="ans"><select name="i_chairs" data-pts="0-2:3,3-4:1,5+:0" onchange="up(this)"><option value=""></option><option>0-2</option><option>3-4</option><option>5+</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Highchairs wiped down & ready?</div>
+<div class="ans"><select name="i_high" data-pts="Yes:3,No:0,NA:3" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option><option>NA</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Dining-room trash cans not overflowing?</div>
+<div class="ans"><select name="i_trash" data-pts="Yes:0,No:3" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Dining-room floors generally clean / associates check/sweep before-after rush?</div>
+<div class="ans"><select name="i_floor" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+</div>
+
+<!-- ===== DRINK STATION ===== -->
+<div class="section"><h2>Interior – Drink Station</h2>
+<div class="row"><div class="qtext">Self-service lids/napkins/forks available?</div>
+<div class="ans"><select name="i_lids" data-pts="Yes:3,No:0,NA:3" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option><option>NA</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Drink station clean / free of spills / actively cleaned before-after rush?</div>
+<div class="ans"><select name="i_drink_clean" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+</div>
+
+<!-- ===== RESTROOM ===== -->
+<div class="section"><h2>Restroom</h2>
+<div class="row"><div class="qtext">Restroom floor clean & free of paper towels?</div>
+<div class="ans"><select name="r_floor" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Hand soap & paper towels available for guest?</div>
+<div class="ans"><select name="r_soap" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Restroom trash can not overflowing / checked before-after rush?</div>
+<div class="ans"><select name="r_trash" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+</div>
+
+<!-- ===== SERVING TABLE ===== -->
+<div class="section"><h2>Serving Table Management</h2>
+<div class="row"><div class="qtext">Tray slide / guest side free of food & trash debris?</div>
+<div class="ans"><select name="st_tray" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Sneeze guard clean & free of food particles / smudges?</div>
+<div class="ans"><select name="st_sneeze" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Every item on service table has correctly named label?</div>
+<div class="ans"><select name="st_label" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Service table clean & free of food debris?</div>
+<div class="ans"><select name="st_clean" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">After serving guests, associates stir remaining food / center it / no food on rim?</div>
+<div class="ans"><select name="st_stir" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Associates scraping pans to transfer remaining food while changing pans?</div>
+<div class="ans"><select name="st_scrape" data-pts="Yes:1,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Associates serving one heaping scoop (Honey Walnut Shrimp / Teriyaki Chicken)?</div>
+<div class="ans"><select name="st_heaping" data-pts="Yes:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+</div>
+
+<!-- ===== THERMOMETERS ===== -->
+<div class="section"><h2>Thermometers</h2>
+<div class="row"><div class="qtext">At least 2 probe thermometers & 1 surface thermometer in BOH?</div>
+<div class="ans"><select name="th_count" data-pts="Yes:0,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Thermometers Panda approved?</div>
+<div class="ans"><select name="th_approved" data-pts="Yes:0,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+</div>
+
+<!-- ===== WOK FUNCTIONALITY ===== -->
+<div class="section"><h2>Wok Functionality</h2>
+<div class="row"><div class="qtext">Wok functioning as expected?</div>
+<div class="ans"><select name="wok_ok" data-pts="Yes:0,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">If NO, work order submitted? (screenshot required)</div>
+<div class="ans"><select name="wok_wo" data-pts="Yes:0,No:-5" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+</div>
+
+<!-- ===== MARINATED PROTEIN COOKING ===== -->
+<div class="section"><h2>Marinated Protein Cooking</h2>
+<div class="row critical"><div class="qtext">*Probe thermometer used to measure oil temperature in wok?</div>
+<div class="ans"><select name="mp_therm" data-pts="Yes:5,No:-100" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Oil temperature 275-300 °F before adding protein?</div>
+<div class="ans"><select name="mp_oil" data-pts="275-300F:5,&lt;275F:0,&gt;300F:0" onchange="up(this)"><option value=""></option><option>275-300 °F</option><option>&lt;275 °F</option><option>&gt;300 °F</option></select><span class="score">0</span></div></div>
+<div class="row critical"><div class="qtext">*Timer used during protein cooking?</div>
+<div class="ans"><select name="mp_timer" data-pts="Yes:5,No:-100" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Finished entree temperature reaches 165 °F?</div>
+<div class="ans"><select name="mp_final" data-pts="Yes:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">If <165 °F, associate recooked to reach temp?</div>
+<div class="ans"><select name="mp_recook" data-pts="Yes:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+</div>
+
+<!-- ===== WATER BLANCHER ===== -->
+<div class="section"><h2>Water Blancher – Marinated Protein</h2>
+<div class="row"><div class="qtext">Water blancher functioning as expected?</div>
+<div class="ans"><select name="wb_ok" data-pts="Yes:0,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">If NO, work order submitted? (screenshot required)</div>
+<div class="ans"><select name="wb_wo" data-pts="Yes:0,No:-5" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Water in blancher boiling (bubbles visible)?</div>
+<div class="ans"><select name="wb_boil" data-pts="Yes:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+</div>
+
+<!-- ===== FRYER ===== -->
+<div class="section"><h2>Fryer</h2>
+<div class="row"><div class="qtext">Fryer working as expected?</div>
+<div class="ans"><select name="f_ok" data-pts="Yes:0,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">If NO, work order submitted? (screenshot required)</div>
+<div class="ans"><select name="f_wo" data-pts="Yes:0,No:-5" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Oil temperature 330-370 °F (Target 350 °F)?</div>
+<div class="ans"><select name="f_temp" data-pts="Yes:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Fryer appropriately filled with oil (at fill line)?</div>
+<div class="ans"><select name="f_level" data-pts="Yes:0,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+</div>
+
+<!-- ===== FRIED PROTEIN COOKING ===== -->
+<div class="section"><h2>Fried Protein Cooking</h2>
+<div class="row"><div class="qtext">Weighing scale used to weigh proteins?</div>
+<div class="ans"><select name="fp_scale" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Vegetable volume cups used to measure vegetables?</div>
+<div class="ans"><select name="fp_veg_cup" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Fryer timer used during protein frying?</div>
+<div class="ans"><select name="fp_timer" data-pts="Yes:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Vegetables fried 5 s / bell peppers 5 s / string beans 15 s?</div>
+<div class="ans"><select name="fp_veg_time" data-pts="Yes:0,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Finished entree temperature reaches 165 °F?</div>
+<div class="ans"><select name="fp_final" data-pts="Yes:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">If <165 °F, associate recooked to reach temp?</div>
+<div class="ans"><select name="fp_recook" data-pts="Yes:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+</div>
+
+<!-- ===== GRILL / TERIYAKI ===== -->
+<div class="section"><h2>Grill / Oven – Teriyaki Chicken</h2>
+<div class="row"><div class="qtext">Grill/oven functioning as expected?</div>
+<div class="ans"><select name="g_ok" data-pts="Yes:0,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">If NO, work order submitted? (screenshot required)</div>
+<div class="ans"><select name="g_wo" data-pts="Yes:0,No:-5" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Grill scraped between each batch / oven pans cleaned before use?</div>
+<div class="ans"><select name="g_clean" data-pts="Yes:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Every piece of cooked chicken reaches 165 °F?</div>
+<div class="ans"><select name="g_final" data-pts="Yes:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">If <165 °F, associate recooked to reach temp?</div>
+<div class="ans"><select name="g_recook" data-pts="Yes:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+</div>
+
+<!-- ===== RICE ===== -->
+<div class="section"><h2>Rice Cooking & Holding</h2>
+<div class="row"><div class="qtext">Rice washed & drained 2 times before cooking?</div>
+<div class="ans"><select name="r_wash" data-pts="2 Times:5,Other:0" onchange="up(this)"><option value=""></option><option>2 Times</option><option>Other</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Rice cooker inner pot cleaned before new batch?</div>
+<div class="ans"><select name="r_pot" data-pts="Yes:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Day dots & time stamps on every rice pan?</div>
+<div class="ans"><select name="r_dots" data-pts="Yes:5,Some:3,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>Some</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">All day dots noting 14 h or less?</div>
+<div class="ans"><select name="r_14h" data-pts="Yes:5,No (older):-3" onchange="up(this)"><option value=""></option><option>Yes</option><option>No (older)</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Lids on all rice pans?</div>
+<div class="ans"><select name="r_lids" data-pts="Yes, All:3,Yes, Some:1,None:0" onchange="up(this)"><option value=""></option><option>Yes, All</option><option>Yes, Some</option><option>None</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Lids stainless steel?</div>
+<div class="ans"><select name="r_ss" data-pts="Yes, All:3,Yes, Some:1,None:0" onchange="up(this)"><option value=""></option><option>Yes, All</option><option>Yes, Some</option><option>None</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Random rice pan weight 3-9 lb 12 oz?</div>
+<div class="ans"><select name="r_wt" data-pts="3-9lb12oz:0,&gt;9lb12oz:0" onchange="up(this)"><option value=""></option><option>3-9 lb 12 oz</option><option>&gt;9 lb 12 oz</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Random rice pan temperature ≥135 °F?</div>
+<div class="ans"><select name="r_temp" data-pts="≥135F:5,&lt;135F:0" onchange="up(this)"><option value=""></option><option>≥135 °F</option><option>&lt;135 °F</option></select><span class="score">0</span></div></div>
+</div>
+
+<!-- ===== CHOW MEIN ===== -->
+<div class="section"><h2>Chow Mein Cooking</h2>
+<div class="row"><div class="qtext">Microwave available?</div>
+<div class="ans"><select name="cm_mic" data-pts="Yes:0,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Microwave used to warm noodles?</div>
+<div class="ans"><select name="cm_micuse" data-pts="Yes:5,N/A:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option><option>N/A</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">1-3 bags noodles warmed in microwave (not 3+)?</div>
+<div class="ans"><select name="cm_bags" data-pts="Yes:5,No, 3+ bags:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No, 3+ bags</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">Finished Chow Mein temperature reaches 165 °F?</div>
+<div class="ans"><select name="cm_final" data-pts="Yes:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+<div class="row"><div class="qtext">If <165 °F, associate recooked to reach temp?</div>
+<div class="ans"><select name="cm_recook" data-pts="Yes:5,No:0" onchange="up(this)"><option value=""></option><option>Yes</option><option>No</option></select><span class="score">0</span></div></div>
+</div>
+
+<!-- ===== EMAIL & SEND ===== -->
+<div class="section email-box"><h2>Send Report</h2>
+<div class="row"><div class="qtext">Recipient email</div><div class="ans"><input type="email" id="recip" placeholder="manager@panda.com"></div></div>
+<div class="row"><div class="qtext">CC email (optional)</div><div class="ans"><input type="email" id="cc" placeholder="district@panda.com"></div></div>
+<div class="row"><div class="qtext">Additional notes</div><div class="ans"><textarea id="notes" rows="3" style="width:100%"></textarea></div></div>
+<button class="btn" onclick="sendMail()">Send Email</button>
+<button class="btn" onclick="window.print()">Print</button>
+</div>
+</form>
+
+<!-- TOTAL BAR -->
+<div class="total-bar" id="tot">Total Score: 0 / 100</div>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+function up(el){
+const map = el.getAttribute('data-pts').split(',').reduce((a,c)=>{
+const [k,v] = c.split(':'); a[k]=parseInt(v); return a; },{});
+const pts = map[el.value]||0;
+el.parentElement.querySelector('.score').textContent = pts;
+calc();
+}
+function calc(){
+let t=0;
+document.querySelectorAll('.score').forEach(s=>t+=parseInt(s.textContent)||0);
+const bar=document.getElementById('tot');
+bar.textContent = `Total Score: ${t} / 100`;
+bar.style.background = t>=90?'#4caf50':t>=70?'#ff9800':'#f44336';
+}
+function patio(el){
+const rows = document.querySelectorAll('.patioRow');
+rows.forEach(r=>r.classList.toggle('hidden',el.value!=='Yes'));
+rows.forEach(r=>r.querySelectorAll('select').forEach(s=>{s.value=''; up(s);}));
+calc();
+}
+/* ---------- email ---------- */
+function sendMail(){
+const recip = document.getElementById('recip').value.trim();
+if(!recip){alert('Enter recipient email');return;}
+const body = buildReport();
+const cc = document.getElementById('cc').value.trim();
+const subj = `PASS Audit – ${document.querySelector('[name=location]').value} – Score ${document.getElementById('tot').textContent.split(' ')[2]}/100`;
+window.location = `mailto:${recip}?cc=${cc}&subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+}
+function buildReport(){
+const f=document.querySelector('#auditForm');
+const data=new FormData(f);
+let r=`PASS AUDIT REPORT\n=================\n`;
+r+=`Location: ${data.get('location')}\nManager: ${data.get('manager')}\nAuditor: ${data.get('auditor')}\nDate: ${data.get('auditDate')}\n`;
+r+=`${document.getElementById('tot').textContent}\n\nCRITICAL ITEMS\n`;
+f.querySelectorAll('.critical select').forEach(s=>{
+r+=`- ${s.closest('.row').querySelector('.qtext').textContent} → ${s.value} (${s.parentElement.querySelector('.score').textContent} pts)\n`;
+});
+r+=`\nNotes:\n${document.getElementById('notes').value||'None'}\n\nEnd of report.`;
+return r;
+}
+/* ---------- init ---------- */
+document.querySelector('[name=auditDate]').valueAsDate=new Date();
+calc();
+</script>
+</body>
+</html>
